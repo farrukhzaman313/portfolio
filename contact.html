@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact — Farrukh Zaman</title>
+<meta name="description" content="Get in touch with Farrukh Zaman, Database Administrator and Data Analyst in Islamabad, Pakistan.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<nav class="site-nav">
+  <div class="container">
+    <a href="index.html" class="logo"><span class="dim">&gt;</span> farrukh<span class="accent">_zaman</span></a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="portfolio.html">Portfolio</a></li>
+      <li><a href="contact.html" class="active">Contact</a></li>
+    </ul>
+    <div class="nav-cta">
+      <a href="contact.html" class="btn btn-ghost">Hi!</a>
+      <button class="nav-toggle" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+
+<header class="page-header">
+  <div class="container">
+    <span class="eyebrow">Contact</span>
+    <h1>Let's talk about your data.</h1>
+    <p>Open to remote DBA, SQL reporting, and data analyst work. Reach out directly, or send a message below.</p>
+  </div>
+</header>
+
+<section class="section" style="padding-top:16px;">
+  <div class="container">
+    <div class="contact-grid">
+
+      <div class="reveal">
+        <div class="config-block">
+          <div class="schema-head">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+            contact --info
+          </div>
+          <div class="config-rows">
+            <div class="config-row">
+              <span class="config-key">name</span>
+              <span class="config-val">Farrukh Zaman</span>
+            </div>
+            <div class="config-row">
+              <span class="config-key">role</span>
+              <span class="config-val">Database Administrator</span>
+            </div>
+            <div class="config-row">
+              <span class="config-key">phone</span>
+              <span class="config-val"><a href="tel:+923029022915">+92 302 9022915</a></span>
+            </div>
+            <div class="config-row">
+              <span class="config-key">email</span>
+              <span class="config-val"><a href="mailto:farrukhzaman469@gmail.com">farrukhzaman469@gmail.com</a></span>
+            </div>
+            <div class="config-row">
+              <span class="config-key">location</span>
+              <span class="config-val">Islamabad, Pakistan</span>
+            </div>
+            <div class="config-row">
+              <span class="config-key">status</span>
+              <span class="config-val">open to remote work</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="reveal">
+        <form id="contactForm" novalidate>
+          <div class="form-group">
+            <label for="cf-name">Name</label>
+            <input type="text" id="cf-name" name="name" placeholder="Your name">
+          </div>
+          <div class="form-group">
+            <label for="cf-email">Email</label>
+            <input type="email" id="cf-email" name="email" placeholder="you@example.com">
+          </div>
+          <div class="form-group">
+            <label for="cf-message">Message</label>
+            <textarea id="cf-message" name="message" placeholder="Tell me a bit about what you need..."></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary">Send message</button>
+          <div class="form-status" id="formStatus"></div>
+          <p class="form-note">This opens your email client with the message pre-filled — nothing is sent from this page directly.</p>
+        </form>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <span class="logo"><span class="dim">&gt;</span> farrukh<span class="accent">_zaman</span></span>
+    <div class="footer-links">
+      <a href="about.html">About</a>
+      <a href="portfolio.html">Portfolio</a>
+      <a href="index.html">Home</a>
+      <a href="mailto:farrukhzaman469@gmail.com">Email</a>
+    </div>
+    <span class="footer-copy">© 2026 Farrukh Zaman · Islamabad, Pakistan</span>
+  </div>
+</footer>
+
+<script src="js/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portfolio — Farrukh Zaman</title>
+<meta name="description" content="SQL reporting and data analysis projects by Farrukh Zaman, including a financial voucher reporting system and an end-to-end Power BI sales project.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<nav class="site-nav">
+  <div class="container">
+    <a href="index.html" class="logo"><span class="dim">&gt;</span> farrukh<span class="accent">_zaman</span></a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="portfolio.html" class="active">Portfolio</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <div class="nav-cta">
+      <a href="contact.html" class="btn btn-ghost">Hi!</a>
+      <button class="nav-toggle" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+
+<header class="page-header">
+  <div class="container">
+    <span class="eyebrow">Portfolio</span>
+    <h1>Reporting and analysis work, from raw tables to finished dashboards.</h1>
+    <p>Two projects so far — a SQL reporting system built for real branch accounting needs, and a Power BI sales project currently in progress. More case studies are on the way as I keep building.</p>
+  </div>
+</header>
+
+<section class="section" style="padding-top:16px;">
+  <div class="container">
+
+    <div class="project-card reveal">
+      <div class="project-head">
+        <div>
+          <h3>Financial Voucher Reporting System</h3>
+          <p class="obj">SQL queries that generate financial voucher reports for branch-level accounting operations — built to give the finance team a clear, reliable view of every voucher.</p>
+        </div>
+        <span class="status-pill status-live">Live in use</span>
+      </div>
+      <div class="project-body">
+        <div class="project-cols">
+          <div>
+            <h4>Business requirements</h4>
+            <ul>
+              <li>Display all vouchers for a selected branch</li>
+              <li>Show voucher type and creator</li>
+              <li>Indicate whether each voucher has been posted</li>
+              <li>Flag cancelled vouchers</li>
+              <li>Output a report the finance team can use directly</li>
+            </ul>
+          </div>
+          <div>
+            <h4>Tables involved</h4>
+            <ul>
+              <li>Invoices</li>
+              <li>Customers</li>
+              <li>Employees</li>
+              <li>Invoice Types</li>
+            </ul>
+          </div>
+        </div>
+        <div class="tag-row">
+          <span class="tag">INNER JOIN</span>
+          <span class="tag">CASE expressions</span>
+          <span class="tag">Aliasing</span>
+          <span class="tag">WHERE filtering</span>
+          <span class="tag">Multi-table reporting</span>
+        </div>
+        <div class="code-block"><span class="kw">SELECT</span>
+    invoice_number,
+    invoice_date,
+    customer_name,
+    invoice_amount,
+    created_by,
+    invoice_type,
+    <span class="fn">CASE</span>
+        <span class="kw">WHEN</span> is_posted = 1 <span class="kw">THEN</span> <span class="str">'Posted'</span>
+        <span class="kw">ELSE</span> <span class="str">'Pending'</span>
+    <span class="fn">END</span> <span class="kw">AS</span> posting_status,
+    <span class="fn">CASE</span>
+        <span class="kw">WHEN</span> is_cancelled = 0 <span class="kw">THEN</span> <span class="str">'Active'</span>
+        <span class="kw">ELSE</span> <span class="str">'Cancelled'</span>
+    <span class="fn">END</span> <span class="kw">AS</span> invoice_status
+<span class="kw">FROM</span> invoices
+<span class="kw">JOIN</span> invoice_types
+    <span class="kw">ON</span> invoices.type_id = invoice_types.id
+<span class="kw">JOIN</span> employees
+    <span class="kw">ON</span> invoices.created_by = employees.id
+<span class="kw">WHERE</span> branch_id = 1;</div>
+      </div>
+    </div>
+
+    <div class="project-card reveal">
+      <div class="project-head">
+        <div>
+          <h3>End-to-End Power BI Sales Dashboard</h3>
+          <p class="obj">A two-page sales analysis report built on Pakistan's largest e-commerce dataset — from data modeling to KPI cards, category breakdowns, and trend charts.</p>
+        </div>
+        <span class="status-pill status-progress">In progress</span>
+      </div>
+      <div class="project-body">
+
+        <div class="dashboard-preview-wrap">
+          <svg viewBox="0 0 760 460" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Mockup of the Power BI sales dashboard showing KPI cards, payment method donut chart, order status pie chart, revenue by category bar chart, and a revenue trend line chart">
+            <g font-family="JetBrains Mono, monospace">
+              <rect x="20" y="18" width="228" height="72" rx="8" fill="var(--surface)" stroke="var(--border)"/>
+              <text x="36" y="42" font-size="10.5" fill="var(--text-faint)">QTY ORDERED</text>
+              <text x="36" y="70" font-size="20" fill="var(--accent)" font-weight="600">225,483</text>
+
+              <rect x="264" y="18" width="228" height="72" rx="8" fill="var(--surface)" stroke="var(--border)"/>
+              <text x="280" y="42" font-size="10.5" fill="var(--text-faint)">AVG ORDER VALUE</text>
+              <text x="280" y="70" font-size="20" fill="var(--accent)" font-weight="600">Rs 1,845</text>
+
+              <rect x="508" y="18" width="232" height="72" rx="8" fill="var(--surface)" stroke="var(--border)"/>
+              <text x="524" y="42" font-size="10.5" fill="var(--text-faint)">REVENUE</text>
+              <text x="524" y="70" font-size="20" fill="var(--accent)" font-weight="600">Rs 416M</text>
+            </g>
+
+            <g font-family="JetBrains Mono, monospace">
+              <rect x="20" y="106" width="228" height="184" rx="8" fill="var(--surface)" stroke="var(--border)"/>
+              <text x="36" y="130" font-size="11" fill="var(--text-faint)">PAYMENT METHOD</text>
+              <g transform="translate(134,205)">
+                <circle r="46" fill="none" stroke="var(--border-soft)" stroke-width="18"/>
+                <circle r="46" fill="none" stroke="var(--accent)" stroke-width="18" stroke-dasharray="145 289" stroke-dashoffset="0"/>
+                <circle r="46" fill="none" stroke="var(--accent-amber)" stroke-width="18" stroke-dasharray="87 289" stroke-dashoffset="-145"/>
+                <circle r="46" fill="none" stroke="var(--accent-red)" stroke-width="18" stroke-dasharray="57 289" stroke-dashoffset="-232"/>
+              </g>
+              <g font-size="9.5" fill="var(--text-muted)">
+                <circle cx="36" cy="266" r="4" fill="var(--accent)"/><text x="46" y="269">COD</text>
+                <circle cx="100" cy="266" r="4" fill="var(--accent-amber)"/><text x="110" y="269">Card</text>
+                <circle cx="164" cy="266" r="4" fill="var(--accent-red)"/><text x="174" y="269">Wallet</text>
+              </g>
+            </g>
+
+            <g font-family="JetBrains Mono, monospace">
+              <rect x="264" y="106" width="228" height="184" rx="8" fill="var(--surface)" stroke="var(--border)"/>
+              <text x="280" y="130" font-size="11" fill="var(--text-faint)">ORDER STATUS</text>
+              <g transform="translate(378,205)">
+                <path d="M0 0 L0 -46 A46 46 0 0 1 42 -18 Z" fill="var(--accent)"/>
+                <path d="M0 0 L42 -18 A46 46 0 0 1 22 42 Z" fill="var(--accent-amber)"/>
+                <path d="M0 0 L22 42 A46 46 0 0 1 -40 22 Z" fill="var(--accent-red)"/>
+                <path d="M0 0 L-40 22 A46 46 0 0 1 0 -46 Z" fill="var(--border)"/>
+              </g>
+              <g font-size="9.5" fill="var(--text-muted)">
+                <circle cx="280" cy="266" r="4" fill="var(--accent)"/><text x="290" y="269">Complete</text>
+                <circle cx="360" cy="266" r="4" fill="var(--accent-amber)"/><text x="370" y="269">Pending</text>
+                <circle cx="430" cy="266" r="4" fill="var(--accent-red)"/><text x="440" y="269">Cancelled</text>
+              </g>
+            </g>
+
+            <g font-family="JetBrains Mono, monospace">
+              <rect x="508" y="106" width="232" height="184" rx="8" fill="var(--surface)" stroke="var(--border)"/>
+              <text x="524" y="130" font-size="11" fill="var(--text-faint)">REVENUE BY CATEGORY</text>
+              <g stroke="var(--border-soft)"><line x1="524" y1="270" x2="724" y2="270"/></g>
+              <rect x="524" y="200" width="26" height="70" rx="2" fill="var(--accent)"/>
+              <rect x="562" y="175" width="26" height="95" rx="2" fill="var(--accent)"/>
+              <rect x="600" y="222" width="26" height="48" rx="2" fill="var(--accent-dim)"/>
+              <rect x="638" y="150" width="26" height="120" rx="2" fill="var(--accent)"/>
+              <rect x="676" y="238" width="26" height="32" rx="2" fill="var(--accent-dim)"/>
+              <g font-size="8.5" fill="var(--text-faint)">
+                <text x="527" y="282">Mobile</text>
+                <text x="565" y="282">Elec.</text>
+                <text x="603" y="282">Home</text>
+                <text x="640" y="282">Fashion</text>
+                <text x="679" y="282">Other</text>
+              </g>
+            </g>
+
+            <g font-family="JetBrains Mono, monospace">
+              <rect x="20" y="306" width="720" height="136" rx="8" fill="var(--surface)" stroke="var(--border)"/>
+              <text x="36" y="330" font-size="11" fill="var(--text-faint)">REVENUE TREND BY YEAR</text>
+
+              <g font-size="9.5">
+                <rect x="590" y="316" width="60" height="20" rx="10" fill="none" stroke="var(--border)"/>
+                <text x="601" y="330" fill="var(--text-muted)">Month ▾</text>
+                <rect x="656" y="316" width="60" height="20" rx="10" fill="none" stroke="var(--border)"/>
+                <text x="670" y="330" fill="var(--text-muted)">Year ▾</text>
+              </g>
+
+              <polyline points="50,410 140,395 230,400 320,370 410,378 500,340 590,352 680,318"
+                fill="none" stroke="var(--accent)" stroke-width="2.5"/>
+              <g fill="var(--accent)">
+                <circle cx="50" cy="410" r="3.5"/><circle cx="140" cy="395" r="3.5"/>
+                <circle cx="230" cy="400" r="3.5"/><circle cx="320" cy="370" r="3.5"/>
+                <circle cx="410" cy="378" r="3.5"/><circle cx="500" cy="340" r="3.5"/>
+                <circle cx="590" cy="352" r="3.5"/><circle cx="680" cy="318" r="3.5"/>
+              </g>
+              <g font-size="8.5" fill="var(--text-faint)">
+                <text x="40" y="428">2016</text><text x="220" y="428">2017</text>
+                <text x="400" y="428">2018</text><text x="580" y="428">2019</text>
+                <text x="670" y="428">2020</text>
+              </g>
+            </g>
+          </svg>
+
+          <div class="dashboard-caption">
+            <span>Mockup of the actual report layout — not a live screenshot</span>
+            <a href="assets/sales_project.pbix" download class="download-link">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+              Download .pbix
+            </a>
+          </div>
+        </div>
+
+        <div class="project-cols">
+          <div>
+            <h4>What it covers</h4>
+            <ul>
+              <li>Data cleaning and modeling on Pakistan's largest e-commerce dataset</li>
+              <li>KPI cards for quantity ordered, average order value, and total revenue</li>
+              <li>Payment method and order status breakdowns</li>
+              <li>Revenue by product category and year-over-year revenue trend</li>
+              <li>Month and year slicers for interactive filtering</li>
+            </ul>
+          </div>
+          <div>
+            <h4>Status</h4>
+            <ul>
+              <li>Two report pages built and functional</li>
+              <li>Not yet deployed publicly — .pbix available to download above</li>
+              <li>More end-to-end BI projects planned</li>
+            </ul>
+          </div>
+        </div>
+        <div class="tag-row">
+          <span class="tag">Power BI</span>
+          <span class="tag">Power Query</span>
+          <span class="tag">DAX</span>
+          <span class="tag">Data modeling</span>
+          <span class="tag">E-commerce sales</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="soon-card reveal">
+      <span>+ more case studies coming soon</span>
+      <p style="margin-top:10px;">I'm actively building toward data science and ML — new projects will land here as they're finished.</p>
+    </div>
+
+  </div>
+</section>
+
+<section class="cta-band reveal">
+  <div class="container">
+    <span class="eyebrow" style="justify-content:center;">Let's work together</span>
+    <h2 style="margin-top:14px;">Want to see how I'd approach your data?</h2>
+    <p>Reach out and let's talk about your reporting or analysis needs.</p>
+    <div class="cta-actions">
+      <a href="contact.html" class="btn btn-primary">Get in touch</a>
+      <a href="about.html" class="btn btn-ghost">More about me</a>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <span class="logo"><span class="dim">&gt;</span> farrukh<span class="accent">_zaman</span></span>
+    <div class="footer-links">
+      <a href="about.html">About</a>
+      <a href="portfolio.html">Portfolio</a>
+      <a href="contact.html">Contact</a>
+      <a href="mailto:farrukhzaman469@gmail.com">Email</a>
+    </div>
+    <span class="footer-copy">© 2026 Farrukh Zaman · Islamabad, Pakistan</span>
+  </div>
+</footer>
+
+<script src="js/script.js"></script>
+</body>
+</html>
